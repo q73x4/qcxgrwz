@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>屈晨希 · 个人简历</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  /* ===== Base ===== */
+  body {
+    background-color: #030712;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== Radial Glows ===== */
+  .glow-top {
+    position: fixed;
+    top: -150px;
+    left: -150px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.13) 0%, transparent 70%);
+    filter: blur(140px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-bottom {
+    position: fixed;
+    bottom: -200px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+    filter: blur(140px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #030712; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(6,182,212,0.3); }
+
+  /* ===== Nav Mobile ===== */
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(3, 7, 18, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 12px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    gap: 2px;
+    animation: slideDown 0.25s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (min-width: 768px) {
+    .nav-links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+  .nav-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .nav-links a:hover {
+    color: #22d3ee;
+    background: rgba(6, 182, 212, 0.05);
+  }
+  @media (max-width: 767px) {
+    .nav-links a {
+      padding: 12px 16px;
+      width: 100%;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 15px;
+    }
+  }
+
+  /* ===== Reveal Animation ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== Tab Panel ===== */
+  .tab-panel { display: none; }
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Tab Button ===== */
+  .tab-btn {
+    padding: 8px 20px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: rgba(6, 182, 212, 0.1);
+    color: #22d3ee;
+    font-weight: 700;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+  }
+  .tab-btn:hover:not(.active) { color: #e2e8f0; }
+  .tab-btn:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+  /* ===== Skill Bar ===== */
+  .skill-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(90deg, #06b6d4, #6366f1);
+    box-shadow: 0 0 8px rgba(6, 182, 212, 0.3);
+  }
+
+  /* ===== Photo Error ===== */
+  .hero-photo-wrap.error .hero-photo { display: none; }
+  .hero-photo-wrap.error .photo-placeholder { display: flex; }
+
+  /* ===== Back to Top ===== */
+  .back-to-top {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  .back-to-top:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+  }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 200;
+    pointer-events: none;
+    max-width: 90vw;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== Music Player ===== */
+  .music-player input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    outline: none;
+    transition: background 0.2s;
+  }
+  .music-player input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #06b6d4;
+    cursor: pointer;
+  }
+  .music-player input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #06b6d4;
+    cursor: pointer;
+    border: none;
+  }
+
+  .playlist-dropdown {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 8px 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    min-width: 140px;
+  }
+  .playlist-dropdown.open { display: block; }
+  .pl-item {
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pl-item:hover {
+    background: rgba(6, 182, 212, 0.08);
+    color: #e2e8f0;
+  }
+  .pl-item.active { color: #22d3ee; font-weight: 600; }
+  .pl-item .pl-num { font-size: 11px; opacity: 0.5; min-width: 18px; }
+  .pl-item.unavailable { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+  .pl-item.unavailable:hover { background: transparent; color: #94a3b8; }
+
+  /* ===== Heartbeat ===== */
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+  }
+
+  /* ===== Reduced Motion ===== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ===== Print ===== */
+  @media print {
+    * {
+      background: transparent !important;
+      color: #000 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    body { background: #fff !important; }
+    nav, .back-to-top, .toast, .music-player, .glow-top, .glow-bottom { display: none !important; }
+    .tab-panel { display: block !important; }
+    .tab-bar { display: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    section { break-inside: avoid; }
+    @page { margin: 1.5cm; }
+  }
+</style>
+</head>
+
+<body class="font-sans text-slate-300 overflow-x-hidden">
+
+<!-- ===== Radial Glows ===== -->
+<div class="glow-top"></div>
+<div class="glow-bottom"></div>
+
+<!-- ===== Navigation ===== -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/10">
+  <div class="max-w-[1100px] mx-auto px-5 sm:px-7 py-3.5 flex items-center justify-between">
+    <a href="#hero" class="text-lg sm:text-xl font-extrabold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent tracking-wide">屈晨希 · 简历</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#highlights">亮点</a>
+      <a href="#experience">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#education">教育</a>
+      <a href="#strengths">个人亮点</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="printBtn" class="hidden sm:flex items-center gap-1.5 px-4 py-2 text-sm text-slate-300 border border-white/10 rounded-lg hover:border-cyan-500/30 hover:text-cyan-400 transition-all">
+        <i data-lucide="printer" class="w-4 h-4"></i>
+        <span>打印</span>
+      </button>
+      <button id="navToggle" class="md:hidden flex items-center justify-center w-10 h-10 text-slate-300 border border-white/10 rounded-lg" aria-label="切换导航" aria-expanded="false">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Main Container ===== -->
+<div class="max-w-[1100px] mx-auto px-5 sm:px-7 relative z-10">
+
+  <!-- ========== Hero ========== -->
+  <header class="hero grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-12 items-center pt-28 sm:pt-32 pb-12 reveal" id="hero">
+    <div class="text-center lg:text-left">
+      <div class="text-lg text-slate-400 font-medium mb-1">您好</div>
+      <div class="text-base text-cyan-400 italic mb-2 font-medium">很荣幸被您看到</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-1 tracking-wider">
+        屈<span class="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">晨希</span>
+      </h1>
+      <div class="text-lg text-slate-400 font-normal block mt-1">· 18岁</div>
+      <p class="text-base text-slate-400 leading-relaxed mb-5 mt-4 max-w-[650px] mx-auto lg:mx-0">智能制造工程专业，具备 AI 应用开发与多模态内容生成经验的复合型人才。善于将大模型能力落地为高效工作流，曾在实习中主导内容生产提效 90%+。兼具工程制图、视频创作与数据分析技能。</p>
+      <div class="relative border-l-2 border-cyan-500/40 pl-5 py-3 mb-6 text-slate-400 italic text-base bg-cyan-500/5 rounded-r-xl max-w-[650px] mx-auto lg:mx-0">
+        风起于青萍之末，浪成于微澜之间
+      </div>
+      <div class="flex flex-wrap gap-2 mb-7 max-w-[650px] justify-center lg:justify-start">
+        <span class="px-4 py-1.5 text-sm font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 transition-transform hover:-translate-y-0.5 cursor-default">#智能制造</span>
+        <span class="px-4 py-1.5 text-sm font-medium rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 transition-transform hover:-translate-y-0.5 cursor-default">#AI提效</span>
+        <span class="px-4 py-1.5 text-sm font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 transition-transform hover:-translate-y-0.5 cursor-default">#内容创作</span>
+        <span class="px-4 py-1.5 text-sm font-medium rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 transition-transform hover:-translate-y-0.5 cursor-default">#智能体搭建</span>
+        <span class="px-4 py-1.5 text-sm font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 transition-transform hover:-translate-y-0.5 cursor-default">#短视频剪辑</span>
+        <span class="px-4 py-1.5 text-sm font-medium rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 transition-transform hover:-translate-y-0.5 cursor-default">#数据分析</span>
+      </div>
+      <div class="flex flex-wrap gap-2.5 justify-center lg:justify-start">
+        <a class="contact-btn-primary flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-gradient-to-r from-cyan-500 to-indigo-500 border border-cyan-400/30 shadow-lg hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:-translate-y-0.5 transition-all" href="tel:15716371076">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          15716371076
+        </a>
+        <button class="contact-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-slate-300 bg-slate-900/60 backdrop-blur-xl border border-white/10 hover:border-cyan-500/30 hover:text-cyan-400 hover:-translate-y-0.5 transition-all" id="copyEmail">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span id="emailText">点击复制邮箱</span>
+        </button>
+        <span class="contact-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-slate-300 bg-slate-900/60 backdrop-blur-xl border border-white/10">
+          <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i>
+          福建漳州 · 厦门大学漳州校区
+        </span>
+      </div>
+    </div>
+    <div class="hero-photo-wrap flex justify-center lg:justify-end" id="photoWrap">
+      <img class="hero-photo w-48 sm:w-56 lg:w-60 h-auto max-w-full rounded-2xl border-2 border-white/10 shadow-2xl block transition-all duration-300 hover:scale-[1.02] hover:border-cyan-500/30"
+           id="heroPhoto" alt="屈晨希照片"
+           src="photo.jpg"
+           onerror="document.getElementById('photoWrap').classList.add('error')">
+      <div class="photo-placeholder hidden w-48 sm:w-56 lg:w-60 h-48 sm:h-56 lg:h-60 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border-2 border-white/10 flex-col items-center justify-center text-white"
+           id="photoPlaceholder">
+        <span class="text-3xl font-bold">屈晨希</span>
+        <small class="text-sm text-slate-400 mt-2 flex items-center gap-1">
+          <i data-lucide="image-off" class="w-3.5 h-3.5"></i>
+          photo.jpg 未找到
+        </small>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== Highlights ========== -->
+  <section id="highlights" class="reveal py-12">
+    <h2 class="flex items-center gap-3 text-2xl font-extrabold text-white mb-7">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+        <i data-lucide="trending-up" class="w-5 h-5 text-cyan-400"></i>
+      </span>
+      核心亮点
+    </h2>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="group bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)]">
+        <i data-lucide="trending-up" class="w-5 h-5 text-cyan-400/60 mx-auto mb-3"></i>
+        <div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent mb-2 leading-tight">90%+</div>
+        <div class="text-sm text-slate-400">内容生产效率提升</div>
+      </div>
+      <div class="group bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)]">
+        <i data-lucide="zap" class="w-5 h-5 text-cyan-400/60 mx-auto mb-3"></i>
+        <div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent mb-2 leading-tight">8×</div>
+        <div class="text-sm text-slate-400">日更内容产能跃升</div>
+      </div>
+      <div class="group bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)]">
+        <i data-lucide="cpu" class="w-5 h-5 text-cyan-400/60 mx-auto mb-3"></i>
+        <div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent mb-2 leading-tight">85%+</div>
+        <div class="text-sm text-slate-400">全流程自动化率</div>
+      </div>
+      <div class="group bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)]">
+        <i data-lucide="target" class="w-5 h-5 text-cyan-400/60 mx-auto mb-3"></i>
+        <div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent mb-2 leading-tight">3%</div>
+        <div class="text-sm text-slate-400">内容出错率压降</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Experience ========== -->
+  <section id="experience" class="reveal py-12">
+    <h2 class="flex items-center gap-3 text-2xl font-extrabold text-white mb-7">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+        <i data-lucide="briefcase" class="w-5 h-5 text-cyan-400"></i>
+      </span>
+      工作 / 实习经历
+    </h2>
+    <div class="tab-bar inline-flex gap-1 p-1 bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-xl mb-6 flex-wrap" role="tablist" aria-label="经历分类">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="exp-intern" id="tab-exp-intern" data-tab="exp-intern">内容运营实习</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="exp-campus" id="tab-exp-campus" data-tab="exp-campus">高中校园经历</button>
+    </div>
+
+    <!-- Intern Tab -->
+    <div class="tab-panel active" id="exp-intern" role="tabpanel" aria-labelledby="tab-exp-intern">
+      <div class="relative">
+        <div class="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-cyan-500/40 via-indigo-500/20 to-transparent"></div>
+        <div class="relative pl-12">
+          <div class="absolute left-[5px] top-3 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-cyan-500/15"></div>
+          <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-cyan-500/20 transition-all">
+            <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
+              <div>
+                <div class="text-lg font-extrabold text-white flex items-center gap-2">
+                  <i data-lucide="building-2" class="w-4 h-4 text-cyan-400"></i>
+                  某互联网内容科技公司
+                </div>
+                <span class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 rounded-full">
+                  <i data-lucide="user" class="w-3 h-3"></i>
+                  内容运营与 AI 提效实习生
+                </span>
+              </div>
+              <div class="text-sm text-slate-400 text-right whitespace-nowrap leading-relaxed">
+                <span class="flex items-center gap-1 justify-end"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> 2025年7月 – 2025年9月</span>
+                <span class="flex items-center gap-1 justify-end mt-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 远程 / 上海</span>
+              </div>
+            </div>
+            <ul class="space-y-3 mt-4">
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                主导搭建 <strong class="text-cyan-300 font-bold">AI 辅助内容生产流程</strong>，整合大模型文本生成、AI 视频创作与图像生成工具，将单条内容产出从 3 小时压缩至 <strong class="text-cyan-300 font-bold">15 分钟以内</strong>，整体生产效率提升 90% 以上，支撑团队日更内容量从 5 条提升至 <strong class="text-cyan-300 font-bold">40+ 条</strong>，产能实现 8 倍跃升
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                负责跨部门资料整理与需求沟通，对接产品、设计、市场三方，累计整理归档项目文档 <strong class="text-cyan-300 font-bold">120+ 份</strong>，建立统一知识管理库，协作流转效率提升约 40%，沟通成本降低约 25%
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                独立撰写短视频脚本与营销文案共 <strong class="text-cyan-300 font-bold">60+ 篇</strong>，覆盖 B站、抖音等平台，个人账号累计播放量 50 万+
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                建立标准化内容质检 SOP，将内容出错率从 12% 压降至 <strong class="text-cyan-300 font-bold">3% 以内</strong>，质量评分提升约 20%，获团队负责人认可并推广至其他项目组
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                持续跟踪 AI 工具迭代动态，每周输出工具测评报告 1 份，累计推动 <strong class="text-cyan-300 font-bold">4 项工具升级</strong>落地
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campus Tab -->
+    <div class="tab-panel" id="exp-campus" role="tabpanel" aria-labelledby="tab-exp-campus">
+      <div class="relative">
+        <div class="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-cyan-500/40 via-indigo-500/20 to-transparent"></div>
+        <div class="relative pl-12">
+          <div class="absolute left-[5px] top-3 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-cyan-500/15"></div>
+          <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-cyan-500/20 transition-all">
+            <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
+              <div>
+                <div class="text-lg font-extrabold text-white flex items-center gap-2">
+                  <i data-lucide="school" class="w-4 h-4 text-cyan-400"></i>
+                  河南省某重点高中
+                </div>
+                <span class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 rounded-full">
+                  <i data-lucide="users" class="w-3 h-3"></i>
+                  班级团支书 · 校学生会副会长
+                </span>
+              </div>
+              <div class="text-sm text-slate-400 text-right whitespace-nowrap leading-relaxed">
+                <span class="flex items-center gap-1 justify-end"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> 2023年9月 – 2026年6月</span>
+                <span class="flex items-center gap-1 justify-end mt-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 河南</span>
+              </div>
+            </div>
+            <ul class="space-y-3 mt-4">
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                连续三年担任班级 <strong class="text-cyan-300 font-bold">团支书</strong>，负责团支部日常管理与思想建设工作，累计组织主题团日活动 <strong class="text-cyan-300 font-bold">30+ 场</strong>，覆盖团员青年 200+ 人次，有效提升班级凝聚力与政治素养
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                辅助班主任处理班级各项重要事务，包括学生档案管理、考勤统计、班级活动策划与执行，协助老师完成 <strong class="text-cyan-300 font-bold">5 次大型校级活动</strong>的组织协调工作，获得"优秀学生干部"荣誉称号
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                担任校学生会 <strong class="text-cyan-300 font-bold">副会长</strong> 期间，统筹协调学生会各部门工作，主导策划并执行 <strong class="text-cyan-300 font-bold">校园文化艺术节、运动会、迎新晚会</strong> 等校级大型活动 10 余场，累计参与人数超 3000 人次
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                建立 <strong class="text-cyan-300 font-bold">学生会工作标准化流程</strong>，优化活动审批与执行机制，将活动筹备周期从 2 周压缩至 1 周，工作效率提升约 50%，获校领导高度认可
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                负责学生意见收集与反馈工作，搭建 <strong class="text-cyan-300 font-bold">"学生-学校"沟通桥梁</strong>，累计收集并协助解决学生诉求 80+ 件，推动校园食堂、宿舍管理等多项民生问题得到改善
+              </li>
+              <li class="relative pl-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <span class="absolute left-0 top-2.5 w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                带领学生会团队获得 <strong class="text-cyan-300 font-bold">"市级优秀学生组织"</strong> 荣誉称号，个人获得 <strong class="text-cyan-300 font-bold">"省级优秀学生干部"</strong> 提名，并作为学生代表在市级学生代表大会上发言
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Projects ========== -->
+  <section id="projects" class="reveal py-12">
+    <h2 class="flex items-center gap-3 text-2xl font-extrabold text-white mb-7">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+        <i data-lucide="folder" class="w-5 h-5 text-cyan-400"></i>
+      </span>
+      项目经历
+    </h2>
+    <div class="tab-bar inline-flex gap-1 p-1 bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-xl mb-6 flex-wrap" role="tablist" aria-label="项目分类">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="proj-ai" id="tab-proj-ai" data-tab="proj-ai">智能内容工厂</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="proj-cad" id="tab-proj-cad" data-tab="proj-cad">CAD 产线仿真</button>
+    </div>
+
+    <!-- AI Project Tab -->
+    <div class="tab-panel active" id="proj-ai" role="tabpanel" aria-labelledby="tab-proj-ai">
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-cyan-500/20 transition-all relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-indigo-500 transform scale-x-0 hover:scale-x-100 transition-transform duration-300"></div>
+        <div class="flex items-start gap-3 mb-3">
+          <i data-lucide="bot" class="w-6 h-6 text-cyan-400 flex-shrink-0 mt-0.5"></i>
+          <div>
+            <div class="text-lg font-extrabold text-white leading-snug">智能内容工厂：多模态 AI 创作工作流搭建</div>
+            <div class="text-sm text-slate-400 mt-1 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              2026年6月 – 2026年7月 · 独立项目
+            </div>
+          </div>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4 pl-9">基于阿里百炼平台与豆包 MarsCode，独立搭建覆盖"选题→文案→配图→视频生成→分发"的全链路智能体应用，输入关键词即可自动输出完整短视频成片。</p>
+        <div class="flex flex-wrap gap-2 mb-4 pl-9">
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">阿里百炼</span>
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">豆包 MarsCode</span>
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">Prompt Engineering</span>
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">多智能体架构</span>
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">API 串联</span>
+        </div>
+        <div class="pl-9 flex items-start gap-2 text-sm text-cyan-400 font-semibold leading-relaxed">
+          <i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+          <span>全流程自动化率 85%+，耗时 &lt; 10 分钟，提效 95%；图像合格率 68% → 89%；内容可用率 52% → 81%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAD Project Tab -->
+    <div class="tab-panel" id="proj-cad" role="tabpanel" aria-labelledby="tab-proj-cad">
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-cyan-500/20 transition-all relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-indigo-500"></div>
+        <div class="flex items-start gap-3 mb-3">
+          <i data-lucide="box" class="w-6 h-6 text-cyan-400 flex-shrink-0 mt-0.5"></i>
+          <div>
+            <div class="text-lg font-extrabold text-white leading-snug">基于 CAD 的智能制造产线仿真建模</div>
+            <div class="text-sm text-slate-400 mt-1 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              2026年7月 – 2026年8月 · 课程项目
+            </div>
+          </div>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4 pl-9">使用 AutoCAD 独立完成小型自动化装配线的三维布局设计与零部件工程制图，结合人工智能与计算机基础课程知识设计简易物料分拣逻辑方案。</p>
+        <div class="flex flex-wrap gap-2 mb-4 pl-9">
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">AutoCAD</span>
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">三维建模</span>
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">工程制图</span>
+          <span class="px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">传感器模拟</span>
+        </div>
+        <div class="pl-9 flex items-start gap-2 text-sm text-cyan-400 font-semibold leading-relaxed">
+          <i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+          <span>输出图纸 15 张，模型精度达课程最优标准；理论分拣效率预估提升 25%，方案纳入课程优秀设计案例库</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Skills ========== -->
+  <section id="skills" class="reveal py-12">
+    <h2 class="flex items-center gap-3 text-2xl font-extrabold text-white mb-7">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+        <i data-lucide="grid-3x3" class="w-5 h-5 text-cyan-400"></i>
+      </span>
+      技能矩阵
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <!-- Group 1 -->
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-cyan-400"></i>
+          </span>
+          <span class="text-base font-bold text-white">办公与数据</span>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">Word / Excel / PowerPoint</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="92%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">数据透视表 / VLOOKUP</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">基础财务做账</span><span class="text-cyan-400 font-medium">熟练</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="75%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">会议纪要 / 项目汇报</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="90%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+            <i data-lucide="palette" class="w-4 h-4 text-cyan-400"></i>
+          </span>
+          <span class="text-base font-bold text-white">设计与创作</span>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">Photoshop（精修与合成）</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="88%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">Premiere / 剪映（剪辑调色）</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">CAD（工程制图与建模）</span><span class="text-cyan-400 font-medium">熟练</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="80%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">短视频脚本创作</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="92%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3 -->
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+            <i data-lucide="bot" class="w-4 h-4 text-cyan-400"></i>
+          </span>
+          <span class="text-base font-bold text-white">AI 应用开发</span>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">阿里百炼（智能体搭建）</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="93%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">豆包 MarsCode</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">Prompt Engineering</span><span class="text-cyan-400 font-medium">精通</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="92%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">多智能体协作架构</span><span class="text-cyan-400 font-medium">熟练</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="82%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 4 -->
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+            <i data-lucide="globe" class="w-4 h-4 text-cyan-400"></i>
+          </span>
+          <span class="text-base font-bold text-white">语言与沟通</span>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">普通话（标准）</span><span class="text-cyan-400 font-medium">母语</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="98%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">英语（读写 / 技术文档）</span><span class="text-cyan-400 font-medium">良好</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="78%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">技术文档撰写</span><span class="text-cyan-400 font-medium">熟练</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="85%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-slate-300">跨部门沟通协调</span><span class="text-cyan-400 font-medium">熟练</span></div>
+            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill" data-width="82%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== Education & Certificates ========== -->
+  <section id="education" class="reveal py-12">
+    <h2 class="flex items-center gap-3 text-2xl font-extrabold text-white mb-7">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-cyan-400"></i>
+      </span>
+      教育背景与证书
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <!-- Education -->
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <i data-lucide="school" class="w-5 h-5 text-cyan-400"></i>
+          <div class="text-lg font-extrabold text-white">厦门大学漳州校区</div>
+        </div>
+        <div class="text-cyan-400 font-semibold mb-2">智能制造工程 · 本科</div>
+        <div class="text-sm text-slate-400 mb-4 flex items-center gap-1.5">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+          2026年9月 – 2030年9月
+        </div>
+        <div class="text-sm text-slate-400 leading-relaxed">
+          <strong class="text-slate-200 font-semibold">核心课程：</strong>程序设计基础（C++）、工程制图、人工智能与计算机基础、线性代数（B）、通用英语<br><br>
+          <strong class="text-slate-200 font-semibold">课外拓展：</strong>运营自媒体，独立进行短视频创作与视频剪辑实践
+        </div>
+      </div>
+
+      <!-- Certificates -->
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+            <i data-lucide="award" class="w-4 h-4 text-cyan-400"></i>
+          </span>
+          <span class="text-base font-bold text-white">获奖与证书</span>
+        </div>
+        <ul class="space-y-0">
+          <li class="flex items-start gap-3 py-3 border-b border-white/5 text-sm text-slate-300 leading-relaxed">
+            <i data-lucide="badge-check" class="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0"></i>
+            阿里达摩院 · 人工智能训练师（高级）证书
+          </li>
+          <li class="flex items-start gap-3 py-3 border-b border-white/5 text-sm text-slate-300 leading-relaxed">
+            <i data-lucide="badge-check" class="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0"></i>
+            阿里云 · 大模型 Clouder 认证：基于百炼平台构建智能体应用
+          </li>
+          <li class="flex items-start gap-3 py-3 border-b border-white/5 text-sm text-slate-300 leading-relaxed">
+            <i data-lucide="badge-check" class="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0"></i>
+            科大讯飞 · 智能体工程师认证
+          </li>
+          <li class="flex items-start gap-3 py-3 text-sm text-slate-300 leading-relaxed">
+            <i data-lucide="badge-check" class="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0"></i>
+            Datawhale & 豆包 MarsCode · AI + 编程能力联合认证
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== Personal Strengths ========== -->
+  <section id="strengths" class="reveal py-12">
+    <h2 class="flex items-center gap-3 text-2xl font-extrabold text-white mb-7">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+        <i data-lucide="sparkles" class="w-5 h-5 text-cyan-400"></i>
+      </span>
+      个人亮点
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex gap-4 hover:border-cyan-500/20 hover:-translate-y-1 transition-all">
+        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+          <i data-lucide="music" class="w-5 h-5 text-cyan-400"></i>
+        </span>
+        <div>
+          <strong class="block mb-1.5 text-base font-bold text-white">音乐与运动</strong>
+          <p class="text-sm text-slate-400 leading-relaxed">热爱吉他弹唱与健身，具备良好节奏感与身体协调能力，善于在团队活动中调动氛围、促进跨成员沟通协作</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex gap-4 hover:border-cyan-500/20 hover:-translate-y-1 transition-all">
+        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+          <i data-lucide="flask-conical" class="w-5 h-5 text-cyan-400"></i>
+        </span>
+        <div>
+          <strong class="block mb-1.5 text-base font-bold text-white">AIGC 持续探索</strong>
+          <p class="text-sm text-slate-400 leading-relaxed">保持对 AIGC 前沿动态的持续关注，日常阅读技术博客与论文，主动将最新工具与方法论落地实践</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex gap-4 hover:border-cyan-500/20 hover:-translate-y-1 transition-all">
+        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+          <i data-lucide="settings" class="w-5 h-5 text-cyan-400"></i>
+        </span>
+        <div>
+          <strong class="block mb-1.5 text-base font-bold text-white">流程优化能力</strong>
+          <p class="text-sm text-slate-400 leading-relaxed">做事细致有条理，善于梳理并优化工作流程，在实习中多次主动提出改进建议并被采纳，具备从发现问题到方案落地的完整闭环能力</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex gap-4 hover:border-cyan-500/20 hover:-translate-y-1 transition-all">
+        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex-shrink-0">
+          <i data-lucide="dumbbell" class="w-5 h-5 text-cyan-400"></i>
+        </span>
+        <div>
+          <strong class="block mb-1.5 text-base font-bold text-white">抗压与多任务</strong>
+          <p class="text-sm text-slate-400 leading-relaxed">抗压能力强，能快速适应多任务并行的工作节奏，实习期间同时推进内容生产、文档整理与培训支持三项工作，均按质按量完成</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========== Hobby Gallery ========== -->
+    <div class="mt-10">
+      <h3 class="flex items-center gap-3 text-xl font-bold text-white mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+          <i data-lucide="image" class="w-4 h-4 text-cyan-400"></i>
+        </span>
+        我的爱好
+      </h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <img src="photob.jpg" alt="爱好1" loading="lazy" class="w-full aspect-[2/3] object-contain rounded-xl border border-white/10 bg-slate-900/40 hover:border-cyan-500/30 hover:shadow-lg transition-all duration-300">
+        <img src="photoc.jpg" alt="爱好2" loading="lazy" class="w-full aspect-[2/3] object-contain rounded-xl border border-white/10 bg-slate-900/40 hover:border-cyan-500/30 hover:shadow-lg transition-all duration-300">
+        <img src="photoj.jpg" alt="爱好3" loading="lazy" class="w-full aspect-[2/3] object-contain rounded-xl border border-white/10 bg-slate-900/40 hover:border-cyan-500/30 hover:shadow-lg transition-all duration-300">
+        <img src="photon.jpg" alt="爱好4" loading="lazy" class="w-full aspect-[2/3] object-contain rounded-xl border border-white/10 bg-slate-900/40 hover:border-cyan-500/30 hover:shadow-lg transition-all duration-300">
+        <img src="photox.jpg" alt="爱好5" loading="lazy" class="w-full aspect-[2/3] object-contain rounded-xl border border-white/10 bg-slate-900/40 hover:border-cyan-500/30 hover:shadow-lg transition-all duration-300">
+        <img src="photoz.jpg" alt="爱好6" loading="lazy" class="w-full aspect-[2/3] object-contain rounded-xl border border-white/10 bg-slate-900/40 hover:border-cyan-500/30 hover:shadow-lg transition-all duration-300">
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<!-- ========== Footer ========== -->
+<footer class="border-t border-white/10 mt-12 py-10 text-center relative z-10">
+  <div class="max-w-[1100px] mx-auto px-5 sm:px-7 text-sm text-slate-500">
+    © <span id="year"></span> 屈晨希 · 用心打造 <span class="inline-block text-red-400" style="animation: heartbeat 1.5s ease-in-out infinite;">❤️</span> · 更新于 2026年8月
+  </div>
+</footer>
+
+<!-- ========== Music Player ========== -->
+<div class="music-player fixed bottom-7 left-7 z-[98] bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl select-none" style="min-width:160px;max-width:220px;" id="musicPlayer">
+  <div class="flex items-center gap-1.5 mb-1.5" id="trackName">
+    <i data-lucide="music-2" class="w-3.5 h-3.5 text-cyan-400 flex-shrink-0"></i>
+    <span id="trackText" class="text-xs font-semibold text-slate-200 truncate flex-1">点击播放</span>
+  </div>
+  <div class="flex items-center justify-center gap-3 mb-1.5">
+    <button id="prevTrack" title="上一首" class="text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 rounded-lg p-1.5 transition-all">
+      <i data-lucide="skip-back" class="w-4 h-4"></i>
+    </button>
+    <button class="play-btn flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-all" id="playToggle" title="播放 / 暂停">
+      <i data-lucide="play" class="w-4 h-4 play-icon"></i>
+      <i data-lucide="pause" class="w-4 h-4 pause-icon hidden"></i>
+    </button>
+    <button id="nextTrack" title="下一首" class="text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 rounded-lg p-1.5 transition-all">
+      <i data-lucide="skip-forward" class="w-4 h-4"></i>
+    </button>
+  </div>
+  <div class="flex items-center gap-1.5">
+    <i data-lucide="volume-2" class="w-3 h-3 text-slate-400 flex-shrink-0"></i>
+    <input type="range" id="volumeControl" min="0" max="100" value="60" class="flex-1">
+  </div>
+  <div class="text-center mt-1.5 text-[11px] text-slate-500 cursor-pointer hover:text-cyan-400 transition-colors flex items-center justify-center gap-1" id="playlistToggle">
+    <i data-lucide="list-music" class="w-3 h-3"></i>
+    播放列表
+  </div>
+  <div class="playlist-dropdown" id="playlistDropdown">
+    <div class="pl-item active" data-index="0"><span class="pl-num">1</span> counter attack</div>
+    <div class="pl-item" data-index="1"><span class="pl-num">2</span> the truth that you leave</div>
+    <div class="pl-item" data-index="2"><span class="pl-num">3</span> payphone</div>
+  </div>
+</div>
+
+<!-- ========== Back to Top ========== -->
+<button class="back-to-top fixed bottom-7 right-7 w-11 h-11 rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-white shadow-lg flex items-center justify-center z-[99]" id="backToTop" title="返回顶部" aria-label="返回顶部">
+  <i data-lucide="arrow-up" class="w-5 h-5"></i>
+</button>
+
+<!-- ========== Toast ========== -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========== Resume Data ========== */
+const resume = {
+  name: "屈晨希",
+  age: "18岁",
+  email: "1703029854",
+  emailDomain: "qq.com",
+  phone: "15716371076",
+  location: "福建漳州 · 厦门大学漳州校区"
+};
+
+/* ========== Year ========== */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ========== Lucide Icons ========== */
+lucide.createIcons();
+
+/* ========== Helper: Set Play/Pause Icon ========== */
+function setPlayIcon(playing) {
+  const playIcon = document.querySelector('#playToggle .play-icon');
+  const pauseIcon = document.querySelector('#playToggle .pause-icon');
+  if (playIcon && pauseIcon) {
+    playIcon.classList.toggle('hidden', playing);
+    pauseIcon.classList.toggle('hidden', !playing);
+  }
+}
+
+/* ========== Print ========== */
+document.getElementById('printBtn').addEventListener('click', () => {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('active'));
+  window.print();
+});
+
+/* ========== Nav Toggle (Mobile) ========== */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', isOpen);
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('nav')) {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* ========== Tab Switching ========== */
+const tabBars = document.querySelectorAll('.tab-bar');
+tabBars.forEach(bar => {
+  const buttons = bar.querySelectorAll('.tab-btn');
+  const section = bar.parentElement;
+  const panels = section.querySelectorAll('.tab-panel');
+
+  const activate = (idx) => {
+    buttons.forEach((b, i) => {
+      const active = i === idx;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active);
+    });
+    panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+  };
+
+  buttons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activate(idx));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); activate((idx + 1) % buttons.length); buttons[(idx+1)%buttons.length].focus(); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); activate((idx - 1 + buttons.length) % buttons.length); buttons[(idx-1+buttons.length)%buttons.length].focus(); }
+    });
+  });
+});
+
+/* ========== Email Copy ========== */
+const copyBtn = document.getElementById('copyEmail');
+const emailText = document.getElementById('emailText');
+copyBtn.addEventListener('click', () => {
+  const fullEmail = resume.email + '@' + resume.emailDomain;
+  const showToast = (msg) => {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullEmail).then(() => {
+      emailText.textContent = '已复制 ✓';
+      showToast('邮箱已复制到剪贴板');
+      setTimeout(() => emailText.textContent = '点击复制邮箱', 2500);
+    }).catch(() => {
+      emailText.textContent = fullEmail;
+      showToast('请手动复制: ' + fullEmail);
+    });
+  } else {
+    emailText.textContent = fullEmail;
+    showToast('请手动复制: ' + fullEmail);
+  }
+});
+
+/* ========== Back to Top ========== */
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backBtn.classList.toggle('visible', window.scrollY > 400);
+}, { passive: true });
+backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ========== Reveal Animation ========== */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => io.observe(r));
+
+/* ========== Skill Bar Animation ========== */
+const skillFills = document.querySelectorAll('.skill-fill');
+const skillIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fills = entry.target.querySelectorAll('.skill-fill');
+      fills.forEach((fill, i) => {
+        const w = fill.getAttribute('data-width');
+        setTimeout(() => { fill.style.width = w; }, i * 120);
+      });
+      skillIO.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.grid').forEach(g => {
+  if (g.querySelector('.skill-fill')) skillIO.observe(g);
+});
+
+/* ================================================================
+   ========== Music Player ==========
+   ================================================================ */
+(function() {
+  const tracks = [
+    { name: 'counter attack', file: 'counter attack .mp3' },
+    { name: 'the truth that you leave', file: 'the truth that you leave.mp3' },
+    { name: 'payphone', file: 'payphone.mp3' }
+  ];
+
+  let currentIndex = 0;
+  let isPlaying = false;
+  let audio = new Audio();
+  audio.volume = 0.6;
+
+  const trackTextEl = document.getElementById('trackText');
+  const playToggle = document.getElementById('playToggle');
+  const prevBtn = document.getElementById('prevTrack');
+  const nextBtn = document.getElementById('nextTrack');
+  const volumeControl = document.getElementById('volumeControl');
+  const playlistToggle = document.getElementById('playlistToggle');
+  const playlistDropdown = document.getElementById('playlistDropdown');
+  const plItems = playlistDropdown.querySelectorAll('.pl-item');
+
+  let trackStatus = [true, true, true];
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function loadTrack(index) {
+    const track = tracks[index];
+    if (!track) return;
+    if (!trackStatus[index]) {
+      showToast('文件 "' + track.file + '" 未找到，请检查文件名');
+      return;
+    }
+    audio.src = track.file;
+    audio.load();
+    currentIndex = index;
+    trackTextEl.textContent = track.name;
+    plItems.forEach((item, i) => {
+      item.classList.toggle('active', i === index);
+    });
+    if (isPlaying) {
+      audio.play().catch(() => {
+        showToast('播放失败，请检查文件或点击页面后重试');
+      });
+    }
+  }
+
+  function checkTrack(index) {
+    return new Promise((resolve) => {
+      const track = tracks[index];
+      if (!track) { resolve(false); return; }
+      const testAudio = new Audio();
+      testAudio.src = track.file;
+      testAudio.addEventListener('error', () => {
+        trackStatus[index] = false;
+        plItems[index]?.classList.add('unavailable');
+        resolve(false);
+      });
+      testAudio.addEventListener('loadedmetadata', () => {
+        trackStatus[index] = true;
+        plItems[index]?.classList.remove('unavailable');
+        resolve(true);
+      });
+      setTimeout(() => {
+        if (trackStatus[index] === undefined) {
+          trackStatus[index] = false;
+          plItems[index]?.classList.add('unavailable');
+          resolve(false);
+        }
+      }, 3000);
+    });
+  }
+
+  async function initTracks() {
+    for (let i = 0; i < tracks.length; i++) {
+      await checkTrack(i);
+    }
+    if (!trackStatus[0]) {
+      let found = false;
+      for (let i = 1; i < tracks.length; i++) {
+        if (trackStatus[i]) {
+          currentIndex = i;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        trackTextEl.textContent = '未找到任何音乐文件';
+        playToggle.style.opacity = '0.5';
+        playToggle.style.pointerEvents = 'none';
+        return;
+      }
+    }
+    loadTrack(currentIndex);
+  }
+
+  function togglePlay() {
+    if (!audio.src) {
+      showToast('请先加载音乐文件');
+      return;
+    }
+    if (isPlaying) {
+      audio.pause();
+      isPlaying = false;
+      setPlayIcon(false);
+    } else {
+      audio.play().catch(() => {
+        showToast('播放失败，请检查文件是否存在');
+      });
+      isPlaying = true;
+      setPlayIcon(true);
+    }
+  }
+
+  function nextTrack() {
+    let next = (currentIndex + 1) % tracks.length;
+    let attempts = 0;
+    while (!trackStatus[next] && attempts < tracks.length) {
+      next = (next + 1) % tracks.length;
+      attempts++;
+    }
+    if (trackStatus[next]) {
+      loadTrack(next);
+      if (isPlaying) audio.play().catch(() => {});
+    } else {
+      showToast('没有可播放的下一首');
+    }
+  }
+
+  function prevTrack() {
+    let prev = (currentIndex - 1 + tracks.length) % tracks.length;
+    let attempts = 0;
+    while (!trackStatus[prev] && attempts < tracks.length) {
+      prev = (prev - 1 + tracks.length) % tracks.length;
+      attempts++;
+    }
+    if (trackStatus[prev]) {
+      loadTrack(prev);
+      if (isPlaying) audio.play().catch(() => {});
+    } else {
+      showToast('没有可播放的上一首');
+    }
+  }
+
+  audio.addEventListener('ended', () => { nextTrack(); });
+  audio.addEventListener('error', () => {
+    showToast('音频加载错误，请检查文件 "' + tracks[currentIndex].file + '"');
+  });
+
+  volumeControl.addEventListener('input', () => {
+    const val = parseInt(volumeControl.value) / 100;
+    audio.volume = val;
+  });
+
+  playToggle.addEventListener('click', togglePlay);
+  prevBtn.addEventListener('click', prevTrack);
+  nextBtn.addEventListener('click', nextTrack);
+
+  playlistToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playlistDropdown.classList.toggle('open');
+  });
+
+  plItems.forEach((item, idx) => {
+    item.addEventListener('click', () => {
+      if (!trackStatus[idx]) {
+        showToast('文件 "' + tracks[idx].file + '" 不可用');
+        return;
+      }
+      if (idx !== currentIndex) {
+        loadTrack(idx);
+        if (isPlaying) {
+          audio.play().catch(() => {});
+        } else {
+          audio.play().catch(() => {});
+          isPlaying = true;
+          setPlayIcon(true);
+        }
+      }
+      playlistDropdown.classList.remove('open');
+    });
+  });
+
+  document.addEventListener('click', () => {
+    playlistDropdown.classList.remove('open');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === ' ' || e.key === 'Space') {
+      e.preventDefault();
+      togglePlay();
+    }
+    if (e.key === 'ArrowRight' && e.ctrlKey) {
+      e.preventDefault();
+      nextTrack();
+    }
+    if (e.key === 'ArrowLeft' && e.ctrlKey) {
+      e.preventDefault();
+      prevTrack();
+    }
+  });
+
+  initTracks();
+
+  window.addEventListener('load', function() {
+    const photoWrap = document.getElementById('photoWrap');
+    if (photoWrap.classList.contains('error')) {
+      showToast('未找到 photo.jpg，请将照片放在同目录下');
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
